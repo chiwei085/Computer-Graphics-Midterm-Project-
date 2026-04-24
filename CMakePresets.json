@@ -1,0 +1,202 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+    {
+      "name": "debug-base",
+      "hidden": true,
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "release-base",
+      "hidden": true,
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "clang-base",
+      "hidden": true,
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "clang++"
+      }
+    },
+    {
+      "name": "clang-debug",
+      "displayName": "Ninja + clang (Debug)",
+      "description": "Use Ninja and clang in Debug mode.",
+      "inherits": [
+        "debug-base",
+        "clang-base"
+      ],
+      "generator": "Ninja"
+    },
+    {
+      "name": "clang-release",
+      "displayName": "Ninja + clang (Release)",
+      "inherits": [
+        "release-base",
+        "clang-base"
+      ],
+      "installDir": "${sourceDir}/release/clang-release",
+      "generator": "Ninja"
+    },
+    {
+      "name": "ninja-debug",
+      "displayName": "Ninja (Debug)",
+      "description": "Use Ninja with the environment's default compiler toolchain.",
+      "inherits": "debug-base",
+      "generator": "Ninja"
+    },
+    {
+      "name": "ninja-release",
+      "displayName": "Ninja (Release)",
+      "inherits": "release-base",
+      "installDir": "${sourceDir}/release/ninja-release",
+      "generator": "Ninja"
+    },
+    {
+      "name": "make-debug",
+      "displayName": "Unix Makefiles (Debug)",
+      "inherits": "debug-base",
+      "generator": "Unix Makefiles"
+    },
+    {
+      "name": "make-release",
+      "displayName": "Unix Makefiles (Release)",
+      "inherits": "release-base",
+      "installDir": "${sourceDir}/release/make-release",
+      "generator": "Unix Makefiles"
+    },
+    {
+      "name": "xcode-debug",
+      "displayName": "Xcode (Debug)",
+      "inherits": "debug-base",
+      "generator": "Xcode",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Darwin"
+      }
+    },
+    {
+      "name": "vs2022-debug",
+      "displayName": "Visual Studio 2022 (Debug)",
+      "inherits": "debug-base",
+      "generator": "Visual Studio 17 2022",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "clang-debug",
+      "configurePreset": "clang-debug"
+    },
+    {
+      "name": "clang-release",
+      "configurePreset": "clang-release"
+    },
+    {
+      "name": "ninja-debug",
+      "configurePreset": "ninja-debug"
+    },
+    {
+      "name": "ninja-release",
+      "configurePreset": "ninja-release"
+    },
+    {
+      "name": "make-debug",
+      "configurePreset": "make-debug"
+    },
+    {
+      "name": "make-release",
+      "configurePreset": "make-release"
+    },
+    {
+      "name": "xcode-debug",
+      "configurePreset": "xcode-debug"
+    },
+    {
+      "name": "vs2022-debug",
+      "configurePreset": "vs2022-debug"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "clang-debug",
+      "configurePreset": "clang-debug",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "ninja-debug",
+      "configurePreset": "ninja-debug",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "ninja-release",
+      "configurePreset": "ninja-release",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "make-debug",
+      "configurePreset": "make-debug",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "make-release",
+      "configurePreset": "make-release",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "clang-release",
+      "configurePreset": "clang-release",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "xcode-debug",
+      "configurePreset": "xcode-debug",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "vs2022-debug",
+      "configurePreset": "vs2022-debug",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}
