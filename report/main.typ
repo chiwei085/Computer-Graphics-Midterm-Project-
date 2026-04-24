@@ -374,13 +374,9 @@ system is meant to be used.
     )
   ],
   caption: [
-    Screenshots demonstrating the render and color modes. The teapot and
-    octahedron screenshots show per-face random colors, which reveal polygon
-    topology without shading; this requires that polygon identity is preserved
-    through the mesh format and renderer — triangulation would lose it. The gourd
-    screenshot shows wireframe mode using `GL_LINE_LOOP` per face, which draws
-    the actual polygon outlines rather than triangulated edges. The teddy bear
-    shows single-color filled mode.
+    Screenshots of the viewer rendering four OBJ models. The teapot, teddy bear,
+    and gourd are shown in filled face mode with per-face random colors, making the
+    polygon structure visible without lighting.
   ],
 )
 
